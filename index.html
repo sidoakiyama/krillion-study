@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krillion Study v11 — unofficial</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krillion Study v12 — unofficial</title><style>
 :root{color-scheme:dark;--bg:#092533;--ink:#e9f8f0;--sub:#9dc3c5;--mint:#a2e5d0;--line:#406773}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#194857,#0c2d3d 45%,#061b2a 100%);display:flex;flex-direction:column}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #96ead7;outline-offset:3px}header{width:min(100%,900px);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 24px;border-bottom:1px solid #37606a77}header button{background:none;color:var(--ink);border:none;font-size:23px}header strong{letter-spacing:.13em;font-size:24px;font-weight:950}header small{letter-spacing:.14em;color:var(--sub);font-size:10px}main{flex:1;width:min(100% - 34px,510px);margin:0 auto;padding:35px 0 48px}section{display:flex;flex-direction:column;gap:14px}.center{text-align:center;align-items:stretch}.eyebrow{font-weight:800;font-size:10px;letter-spacing:.21em;color:var(--sub);text-transform:uppercase}h1{font-size:clamp(34px,9vw,53px);line-height:1.05;letter-spacing:-.055em;margin:0;font-weight:950}h2{font-size:clamp(23px,5vw,33px);line-height:1.24;margin:7px 0 12px;letter-spacing:-.025em}p{margin:0;line-height:1.5}.muted{color:var(--sub);font-size:13px}.small{font-size:11px}.fish{width:164px;height:120px;color:var(--mint);margin:0 auto;filter:drop-shadow(0 0 20px #68d6bf66);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}.primary,.secondary{display:block;width:100%;padding:15px 12px;min-height:52px;border-radius:11px;font-weight:850;border:1px solid #b7f0e2;color:#123b3c;background:var(--mint);box-shadow:0 4px #438b83}.primary:active{transform:translateY(3px);box-shadow:0 1px #438b83}.secondary{background:#153c49;color:var(--ink);border-color:var(--line);box-shadow:none}.modes{display:flex;gap:10px;margin-top:10px}.modes button{flex:1;padding:13px 6px;background:#0d2d3d;border:1px solid var(--line);border-radius:13px;color:#b2dcd8;font-weight:bold}.modes span{display:block;font-size:27px;margin-bottom:7px}label{display:flex;flex-direction:column;text-align:left;gap:7px;font-size:12px;font-weight:bold;color:var(--sub)}input,select,textarea{width:100%;padding:12px;background:#09232f;color:var(--ink);border:1px solid var(--line);border-radius:9px}textarea{resize:vertical;line-height:1.4}.card{padding:15px;border:1px solid var(--line);background:#103140;border-radius:12px;text-align:left}.flex{display:flex;justify-content:space-between;align-items:center;gap:10px}.link{background:none;color:var(--mint);border:0;padding:5px 0;font-size:13px;font-weight:bold;align-self:flex-start}.drop{position:relative;min-height:120px;border:1px dashed #75b6b0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#153d49;text-align:center;padding:13px}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop b{font-size:16px;color:var(--mint)}.drop span{font-size:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alert{border:1px solid #c18f87;padding:12px;border-radius:8px;background:#452c34;color:#ffd2c5;font-size:13px}.drawer{position:fixed;inset:0;background:#0009;z-index:3}.drawer aside{width:min(310px,86vw);height:100%;padding:22px;background:#0c2c39;border-right:1px solid var(--line)}.drawer button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:13px 8px;border-radius:8px;font-weight:bold}.drawer button:hover{background:#24515a}.drawer .close{width:auto;font-size:23px}.track{height:7px;background:#254954;overflow:hidden;border-radius:99px}.track div{height:100%;background:var(--mint);transition:width .3s}.depth{font-size:26px;color:var(--mint);font-weight:900}.answer{font-size:21px;min-height:57px;text-align:center}.feedback{padding:13px;border-radius:10px;text-align:left;border:1px solid}.good{background:#184137;color:#abf6cb;border-color:#6ab59a}.bad{background:#482c37;color:#ffcac1;border-color:#b78280}.feedback p{margin:6px 0}.score{font-size:76px;font-weight:950;color:var(--mint);letter-spacing:-.06em}.score small{font-size:28px;color:var(--sub)}.players{display:flex;flex-wrap:wrap;gap:7px}.player{flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;min-width:90px;font-size:12px}.player b{display:block}.player span{color:#ffa2a5}.active{background:#23535a;border-color:var(--mint)}.timer{font-size:28px;font-weight:900;color:var(--mint)}.urgent{color:#ff9e9e}footer{width:min(100%,900px);margin:auto;display:flex;justify-content:space-between;padding:15px 20px;border-top:1px solid #37606a77;color:#81a9ad;font-size:10px;letter-spacing:.1em}.hidden{display:none!important} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v3 game feel */
@@ -28,7 +28,7 @@ body[data-page="categoryPlay"] .player.active:after{content:"▼";color:#ffd37e;
 .roundReview details{margin:10px 0;border-top:1px solid #426e90;padding-top:8px}
 .roundReview summary{cursor:pointer;font-weight:bold;color:#a6dff4;margin-bottom:8px}
 .roundReview h2{font-size:20px}.recapAnswer{padding:5px 8px;font-size:14px}.recapAnswer.found{color:#9ae5b5}.recapAnswer.unfound{color:#f6ca8a}
-</style></head><body><header><button id="menu" aria-label="Menu">☰</button><button onclick="go('home')"><strong>KRILLION</strong> <small>/ STUDY</small></button><button onclick="go('library')" aria-label="Study packs">▤</button></header><main id="app"></main><footer><span>UNOFFICIAL STUDY EDITION · v11</span><span>learn something new.</span></footer><div id="drawer" class="drawer hidden"><aside><div class="flex"><h2>Menu</h2><button class="close" onclick="drawer(false)">×</button></div><p class="eyebrow">DIVE IN</p><button onclick="go('home')">◉　Daily dive</button><button onclick="go('unlimited')">∞　Unlimited</button><button onclick="go('party')">◌　Puffer Party</button><button onclick="go('categories')">◌　Category Party</button><button onclick="go('archive')">↻　Archive</button><button onclick="go('library')">▤　Study packs</button><button onclick="go('upload')">＋　Upload notes</button><button onclick="go('settings')">⚙　Settings</button></aside></div><script>
+</style></head><body><header><button id="menu" aria-label="Menu">☰</button><button onclick="go('home')"><strong>KRILLION</strong> <small>/ STUDY</small></button><button onclick="go('library')" aria-label="Study packs">▤</button></header><main id="app"></main><footer><span>UNOFFICIAL STUDY EDITION · v12</span><span>learn something new.</span></footer><div id="drawer" class="drawer hidden"><aside><div class="flex"><h2>Menu</h2><button class="close" onclick="drawer(false)">×</button></div><p class="eyebrow">DIVE IN</p><button onclick="go('home')">◉　Daily dive</button><button onclick="go('unlimited')">∞　Unlimited</button><button onclick="go('party')">◌　Puffer Party</button><button onclick="go('categories')">◌　Category Party</button><button onclick="go('archive')">↻　Archive</button><button onclick="go('library')">▤　Study packs</button><button onclick="go('upload')">＋　Upload notes</button><button onclick="go('settings')">⚙　Settings</button></aside></div><script>
 'use strict';
 const demo={id:'demo',name:'Chemistry · Acids & Bases',questions:[['What is a base soluble in water called?','alkali','An alkali is a soluble base.'],['What ion do acids produce in water?','hydrogen ion','Acids produce H+ ions in water.',['H+','hydrogen ions']],['What is the pH of a neutral solution at room temperature?','7','Neutral water has pH 7.',['seven']],['What is the reaction of an acid with a base called?','neutralisation','Neutralisation forms salt and usually water.',['neutralization']],['Which gas is produced when an acid reacts with a carbonate?','carbon dioxide','Acids react with carbonates to form carbon dioxide.',['CO2']],['What colour is litmus in an acidic solution?','red','Blue litmus turns red in acid.'],['What ion do alkalis produce in water?','hydroxide ion','Alkalis release OH− ions.',['OH−','OH-','hydroxide ions']],['What is the chemical formula of ammonia?','NH3','Ammonia is NH3.']].map(([prompt,answer,source,aliases=[]])=>({prompt,answer,source,explanation:source,aliases}))};
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -58,11 +58,11 @@ function distance(a,b){let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=
 function pixelBoat(){return `<svg class="pixelBoat" viewBox="0 0 76 28" shape-rendering="crispEdges" aria-hidden="true"><path fill="#102a46" d="M10 13H58V16H65V23H60V26H12V23H7V16H10Z"/><path fill="#305a77" d="M12 14H58V17H62V21H10V17H12Z"/><path fill="#12314e" d="M28 7H46V14H28Z M35 2H38V7H35Z"/><path fill="#ff729c" d="M38 2H53V5H38Z"/><path fill="#75dff2" d="M17 18H23V22H17Z M29 18H35V22H29Z M41 18H47V22H41Z"/><path fill="#0a1d36" d="M0 12H5V16H8V21H5V25H0V21H3V16H0Z"/><path fill="#a9e8f4" d="M0 27H76V28H0Z"/></svg>`}
 function fish(p=false){return p?`<svg class="fish" viewBox="0 0 32 28" shape-rendering="crispEdges" aria-hidden="true"><path fill="#bd8738" d="M8 4H22V7H26V11H29V20H25V24H20V27H10V24H5V20H2V10H5V7H8Z"/><path fill="#ffd36d" d="M9 6H21V9H25V19H22V23H9V20H6V10H9Z"/><path fill="#fff0af" d="M8 16H23V21H20V24H11V21H8Z"/><path fill="#56384a" d="M11 11H14V14H11Z M20 11H23V14H20Z M18 16H21V18H18Z"/><path fill="#e5a64d" d="M5 5H7V9H5Z M24 5H26V9H24Z M1 13H4V16H1Z M27 15H32V18H27Z"/></svg>`:`<svg class="fish" viewBox="0 0 76 40" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(0 6)"><path fill="#173e68" d="M10 13H58V16H65V23H60V26H12V23H7V16H10Z"/><path fill="#477ca0" d="M12 14H58V17H62V21H10V17H12Z"/><path fill="#214a72" d="M28 7H46V14H28Z M35 2H38V7H35Z"/><path fill="#ff729c" d="M38 2H53V5H38Z"/><path fill="#77e6f7" d="M17 18H23V22H17Z M29 18H35V22H29Z M41 18H47V22H41Z"/><path fill="#0a1d36" d="M0 12H5V16H8V21H5V25H0V21H3V16H0Z"/></g><path fill="#6ab6d8" d="M69 2H72V5H69Z M64 8H66V10H64Z"/></svg>`}
 function drawer(open){$('drawer').classList.toggle('hidden',!open)}$('menu').onclick=()=>drawer(true);$('drawer').onclick=e=>{if(e.target===$('drawer'))drawer(false)};
-function go(p){clearInterval(tick);clearInterval(categoryTick);drawer(false);page=p;render()}
+function go(p){if(page==='online'&&p!=='online')onlineClose();clearInterval(tick);clearInterval(categoryTick);drawer(false);page=p;render()}
 function choose(id){selected=id;save();render()}
 function render(){document.body.dataset.page=page;let html='';const p=pack();
 if(['home','unlimited','party','quizParty'].includes(page)){const m=page==='home'?'daily':page==='quizParty'?'party':page;html=`<section class="center">${m==='party'?`${fish(true)}<h1>PUFFER PARTY</h1><p class="muted">Pass the puffer. Answer before it pops.</p>`:`<div class="surface"><div class="cloud a"></div><div class="cloud b"></div><h1>KRILLION</h1><p class="eyebrow">· ${m==='daily'?'THE DAILY DIVE':'THE ENDLESS DIVE'} ·</p><p>${m==='daily'?'7 prompts · '+diveDate():'Your study pack'} · 25 seconds each · learn deeper</p>${pixelBoat()}</div>`}<div class="surface-controls"><details><summary>⚓ HOW TO PLAY</summary><p>Type a correct answer before time runs out. Each correct answer earns points and depth. Daily Dive uses the same questions for the same pack throughout the New York game date; practice missed answers afterwards. Study scoring is not based on real-world rarity.</p></details><div class="card"><label>STUDY PACK<select onchange="choose(this.value)">${packs.map(x=>`<option value="${esc(x.id)}" ${p.id===x.id?'selected':''}>${esc(x.name)} · ${x.questions.length} questions</option>`).join('')}</select></label></div>${m==='party'?'<label>Players · 2–6, one device<input id="names" value="Player 1, Player 2" placeholder="Names separated by commas"></label><p class="muted">3 hearts each · no time penalty for wrong answers</p><div class="roundopts"><label>Turn time<select id="turnTime"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label><label>Question limit<select id="roundLimit"><option>10</option><option selected>20</option><option>30</option><option value="0">Until one survives</option></select></label></div>':''}<button class="primary" onclick="start('${m}')">${m==='party'?'Start local party':'▼ BEGIN DESCENT ▼'}</button>${m==='party'?'<button class="secondary" onclick="go(\'categories\')">NEW · Category Party</button>':''}<button class="secondary" onclick="startDue()">↻ Smart review · ${progress(p).due} due</button><p class="muted small">${progress(p).mastered}/${progress(p).total} mastered · review intervals: 1, 3, 7, 14, 30 days</p><button class="secondary" onclick="go('upload')">＋ Upload your notes</button><div class="modes"><button onclick="go('home')"><span>◉</span>Daily dive</button><button onclick="go('unlimited')"><span>∞</span>Unlimited</button><button onclick="go('party')"><span>◌</span>Puffer Party</button></div></div></section>`}
-if(page==='party'){html=`<section class="center"><p class="eyebrow">MULTIPLAYER · ONE DEVICE</p>${fish(true)}<h1>PUFFER PARTY</h1><p>One category. Take turns. Find a new answer before the puffer pops.</p><button class="primary" onclick="openPackParty(pack().id)">PLAY SELECTED PACK →</button><button class="secondary" onclick="go('categories')">Create / edit categories</button><button class="secondary" onclick="go('quizParty')">Short-answer quiz battle</button><p class="muted small">Play together on one device. Online rooms are not available yet.</p><button class="link" onclick="go('home')">‹ Daily dive</button></section>`}
+if(page==='party'){html=`<section class="center"><p class="eyebrow">MULTIPLAYER · ONE DEVICE</p>${fish(true)}<h1>PUFFER PARTY</h1><p>One category. Take turns. Find a new answer before the puffer pops.</p><button class="primary" onclick="openPackParty(pack().id)">PLAY SELECTED PACK →</button><button class="secondary" onclick="go('categories')">Create / edit categories</button><button class="secondary" onclick="go('quizParty')">Short-answer quiz battle</button><button class="secondary" onclick="go('online')">ONLINE 1V1 · BETA →</button><p class="muted small">Local party or experimental direct connection with a friend.</p><button class="link" onclick="go('home')">‹ Daily dive</button></section>`}
 if(page==='upload'){html=`<section><button class="link" onclick="go('library')">‹ Study packs</button><p class="eyebrow">MAKE YOUR OWN DIVE</p><h1>upload notes.</h1><p class="muted">Create short-answer study questions from your own material.</p><label class="drop" id="drop"><span>⇧</span><b>Drop your notes here</b>PDF · TXT · MD · CSV${upload.ai?' · photos':''}<input id="files" type="file" multiple accept=".pdf,.txt,.md,.csv${upload.ai?',image/*':''}" ${upload.busy?'disabled':''}></label><p class="muted" id="filenames">${esc(upload.files.join(' · '))}</p><label>Pack name<input id="name" placeholder="e.g. History — Exam review" value="${esc(upload.name)}"></label><label>Notes<textarea id="notes" rows="6" placeholder="Paste your class notes here…">${esc(upload.notes)}</textarea></label><div class="two"><label>Questions<select id="count">${[7,12,20].map(x=>`<option ${x===upload.count?'selected':''}>${x}</option>`).join('')}</select></label><label>Generation<select id="engine"><option value="offline" ${!upload.ai?'selected':''}>Offline · grounded questions</option><option value="ai" ${upload.ai?'selected':''}>AI · local server</option></select></label></div><label>Question focus (offline)<select id="style">${[['mixed','Mixed · recommended'],['recall','Recall · definitions, dates, formulas'],['understanding','Understanding · causes, effects, comparisons'],['cloze','Fill in the blank']].map(([v,t])=>`<option value="${v}" ${upload.style===v?'selected':''}>${t}</option>`).join('')}</select></label><p class="muted small">Explicit lists (e.g. States of matter: solid, liquid, gas) also generate editable Puffer Party categories. Offline generation uses explicit facts in the notes. It may return fewer questions than requested; it does not invent missing relationships or translate notes.</p><label>AI language<select id="language"><option value="auto">Same as notes</option><option value="English" ${upload.language==='English'?'selected':''}>English</option><option value="Japanese" ${upload.language==='Japanese'?'selected':''}>日本語</option></select></label>${upload.err?`<p class="alert" role="alert">${esc(upload.err)}</p>`:''}<button class="primary" onclick="generate()" ${upload.busy?'disabled':''}>${upload.busy?'Working…':'✦ Generate study pack'}</button><p class="muted small">Offline mode makes definitions and cloze questions without sending notes anywhere. Text-based PDF reading needs an internet connection to load PDF.js. AI mode requires START_MAC.command and an OpenAI API key; notes/photos are sent to OpenAI and API charges may apply.</p></section>`}
 if(page==='library'){html=`<section><p class="eyebrow">YOUR COLLECTION</p><h1>study packs.</h1><button class="primary" onclick="go('upload')">＋ Upload notes</button><label class="secondary" style="cursor:pointer;display:flex;justify-content:center;align-items:center;position:relative">Import question pack (JSON)<input type="file" accept=".json,application/json" style="position:absolute;inset:0;opacity:0;cursor:pointer" onchange="importPack(this.files[0])"></label>${packs.map(x=>`<div class="card flex"><div><b>${esc(x.name)}</b><p class="muted">${x.questions.length} questions · ${progress(x).due} due · ${progress(x).mastered} mastered · ${categoryParse(packCategoryText(x)).length} party categories</p><button class="link" onclick="openPackParty('${x.id}')">Puffer Party →</button><br><button class="link" onclick="choose('${x.id}');go('inspect')">Review questions</button> · <button class="link" onclick="exportPack('${x.id}')">Export</button></div><div><button class="secondary" onclick="choose('${x.id}');go('home')">Play →</button>${x.id!=='demo'?`<button class="link" onclick="deletePack('${x.id}')">Delete</button>`:''}</div></div>`).join('')}</section>`}
 if(page==='inspect'){html=`<section><button class="link" onclick="go('library')">‹ Study packs</button><h1>${esc(p.name)}</h1>${p.questions.map((q,i)=>`<div class="card"><p class="eyebrow">${esc(q.type||'SHORT ANSWER')}</p><b>${i+1}. ${esc(q.prompt)}</b><p style="color:var(--mint);margin:8px 0">${esc(q.answer)}</p><p class="muted">${esc(q.explanation||q.source)}</p><p class="small muted">Source: ${esc(q.source)}</p><p class="small muted">${recordFor(p.id,q)?'Attempts: '+recordFor(p.id,q).attempts+' · correct: '+recordFor(p.id,q).correct+' · next review: '+new Date(recordFor(p.id,q).due).toLocaleString():'Not studied yet'}</p>${p.id!=='demo'?`<button class="link" onclick="editQuestion(${i})">Edit question</button>`:''}</div>`).join('')}</section>`}
@@ -71,6 +71,7 @@ if(page==='result'&&g){const winner=g.mode==='party'?winners(g.players):[];html=
 if(page==='archive'){html=`<section><h1>archive.</h1><p class="muted">Your past dives.</p>${history.length?history.map(h=>`<div class="card flex"><div><b>${esc(h.name)}</b><p class="muted">${esc(h.date)} · ${esc(h.mode)}</p></div><div style="text-align:right"><b>${h.score}/${h.total}</b>${Number.isFinite(h.points)?`<p class="muted">${h.points} pts</p>`:""}</div></div>`).join(''):'<p class="muted">No dives yet.</p>'}</section>`}
 if(page==='settings'){html=`<section><h1>settings.</h1><div class="card flex"><div><b>Auto-correct</b><p class="muted">Accept a one-character typo in text answers of 5+ characters. Numbers and formulas require exact matches.</p></div><input style="width:auto" type="checkbox" ${auto?'checked':''} onchange="auto=this.checked;save()"></div></section>`}
 if(['categories','categoryPlay','categoryResult'].includes(page))html=categoryScreen();
+if(page==='online')html=onlineScreen();
 $('app').innerHTML=html;
 if(page==='upload'){$('files').onchange=e=>readFiles(e.target.files);$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();if(!upload.busy)readFiles(e.dataTransfer.files)};$('engine').onchange=()=>{syncUpload();render()};}
 if(page==='categoryPlay')$('categoryAnswer')?.focus();
@@ -280,6 +281,167 @@ function categoryScreen(){
  if(page==='categoryResult'){const sorted=ranks(game.players);const top=winners(sorted);return `<section class="center">${fish(true)}<p class="eyebrow">PARTY COMPLETE</p><h1>${esc(top.map(p=>p.name).join(' & '))} ${top.length===1?'wins!':'tie!'}</h1><p>${game.accepted} unique answers found</p>${sorted.map(p=>`<div class="card flex"><b>${esc(p.name)}</b><span>${'♥'.repeat(p.hp)} · ${p.points} pts</span></div>`).join('')}<div class="roundReview"><h2>Answer discoveries</h2>${game.roundReview.map(r=>`<details open><summary>${esc(r.prompt)}</summary>${r.answers.map(a=>`<div class="recapAnswer ${a.found?'found':'unfound'}">${a.found?'✓':'○'} ${esc(a.label)}</div>`).join('')}</details>`).join('')}</div><button class="primary" onclick="go('categories')">PLAY AGAIN</button></section>`}
  const cat=game.categories[game.round],player=game.players[game.turn];
  return `<section class="center game-stage"><div class="flex"><button class="link" onclick="go('categories')">× Exit</button><span class="eyebrow">CATEGORY ${game.round+1}/${game.categories.length}</span></div><div class="players">${game.players.map((p,i)=>`<div class="player ${game.turn===i?'active':''} ${p.hp===0?'eliminated':''}"><b>${esc(p.name)}</b><span>${'♥'.repeat(p.hp)}${'♡'.repeat(categoryMaxHearts-p.hp)}</span><span>${p.points} pts</span><div class="heartCharge" role="progressbar" aria-label="Extra heart charge" aria-valuenow="${p.charge}" aria-valuemin="0" aria-valuemax="${categoryHeartGoal}"><i style="width:${p.charge/categoryHeartGoal*100}%"></i></div><small>${p.charge}/${categoryHeartGoal} ♥</small></div>`).join('')}</div><div class="pufferStage" id="pufferStage" data-pressure="0" aria-label="Puffer calm" role="img"><div class="pufferBubbles"><i></i><i></i><i></i></div><div class="pufferFlight ${game.animation==='pass'?'passed':game.animation==='pop'?'popped':''}"><div class="pufferBody">${fish(true)}</div></div><span class="popBurst" aria-hidden="true">✦</span><div class="pufferCaption">${game.animation==='pop'?'POP! · NEW FUSE':game.animation==='pass'?'PUFFER PASSED':'PUFFER READY'}</div></div><div class="timer" id="categoryClock">${game.fuseMode==='shared'?'HIDDEN FUSE':game.seconds+'s'}</div><div class="track ${game.fuseMode==='shared'?'hiddenFuse':''}"><div id="categoryBar" style="width:100%"></div></div><p class="eyebrow">${esc(player.name)}'S TURN</p><h2>${esc(cat.prompt)}</h2><p class="muted">${game.used.size} / ${cat.answers.length} answers discovered</p><div class="usedAnswers">${[...game.used].map(i=>`<span>${esc(cat.answers[i].label)} ✓</span>`).join('')||'<span>No answers used yet</span>'}</div><form onsubmit="event.preventDefault();categorySubmit()"><input id="categoryAnswer" class="answer" placeholder="Name an unused answer…" autocomplete="off"><button class="primary" style="margin-top:12px">PASS THE PUFFER →</button></form><p id="categoryNotice" aria-live="polite" ${game.lastReward?'class="rareFlash" style="--rarity:'+game.lastReward.color+'"':''}>${esc(game.notice)}</p>${game.lastRound?`<details class="roundReview"><summary>Previous category · see missed answers</summary><b>${esc(game.lastRound.prompt)}</b>${game.lastRound.answers.map(a=>`<div class="recapAnswer ${a.found?'found':'unfound'}">${a.found?'✓':'○'} ${esc(a.label)}</div>`).join('')}</details>`:''}<p class="muted small">Wrong / repeated guesses do not cost extra time. Timer expiry costs one heart and moves to the next category. Exhausting all answers also starts a new category and fuse.</p></section>`;
+}
+
+
+// v12: optional direct peer-to-peer 1v1. Host keeps answers and owns the game clock.
+let online={pc:null,dc:null,role:'',name:'',peer:'',status:'Choose host or join.',token:'',draft:'',game:null,view:null,timer:null,busy:false,connected:false};
+function onlineClose(){
+ const old=online;
+ online={pc:null,dc:null,role:'',name:'',peer:'',status:'Choose host or join.',token:'',draft:'',game:null,view:null,timer:null,busy:false,connected:false};
+ clearInterval(old.timer);
+ if(old.dc){old.dc.onclose=null;old.dc.close()}
+ if(old.pc){old.pc.onconnectionstatechange=null;old.pc.close()}
+}
+function onlineRefresh(){if(page==='online')render()}
+function onlineStatus(msg){online.status=msg;const el=$('onlineStatus');if(el)el.textContent=msg}
+function onlineSend(data){
+ if(!online.dc||online.dc.readyState!=='open')return false;
+ try{online.dc.send(JSON.stringify(data));return true}catch{return false}
+}
+function onlineDecode(raw,expected){
+ if(typeof raw!=='string'||raw.length>40000)throw Error('Invalid connection token.');
+ let val;try{val=JSON.parse(raw.trim())}catch{throw Error('Paste the complete connection token.')}
+ if(!val||val.type!==expected||typeof val.sdp!=='string'||val.sdp.length>35000||!val.sdp.startsWith('v=0'))throw Error('Wrong connection token type.');
+ return {type:val.type,sdp:val.sdp}
+}
+function onlineGather(pc){
+ return new Promise(resolve=>{
+  if(pc.iceGatheringState==='complete'){resolve(true);return}
+  let timeout;
+  const done=ok=>{clearTimeout(timeout);pc.removeEventListener('icegatheringstatechange',check);resolve(ok)};
+  const check=()=>{if(pc.iceGatheringState==='complete')done(true)};
+  pc.addEventListener('icegatheringstatechange',check);timeout=setTimeout(()=>done(false),12000);
+ })
+}
+function onlineChannel(dc,session){
+ session.dc=dc;
+ dc.onopen=()=>{
+  if(online!==session)return;
+  session.connected=true;session.status='Connected! Waiting for player setup.';
+  onlineSend({type:'hello',name:session.name});onlineRefresh()
+ };
+ dc.onclose=()=>{if(online!==session)return;session.connected=false;clearInterval(session.timer);session.status='Connection closed. Exit and reconnect for a new match.';onlineRefresh()};
+ dc.onerror=()=>{if(online===session)onlineStatus('Connection error. Try again on the same Wi-Fi.')};
+ dc.onmessage=e=>{
+  if(online!==session||typeof e.data!=='string'||e.data.length>50000)return;
+  let m;try{m=JSON.parse(e.data)}catch{return}
+  if(!m||typeof m!=='object')return;
+  if(m.type==='hello'&&typeof m.name==='string'&&!session.game&&!session.view){
+   session.peer=m.name.trim().slice(0,30)||'Friend';session.status='Connected to '+session.peer;onlineRefresh();return
+  }
+  if(session.role==='host'&&m.type==='guess'&&typeof m.answer==='string'&&m.answer.length<=300){
+   onlineHostAnswer(1,m.answer,m.seq);return
+  }
+  if(session.role==='guest'&&m.type==='state'&&onlineValidView(m.view)){
+   const old=session.view;
+   if(old&&m.view.seq<old.seq)return;
+   const changed=!old||m.view.seq!==old.seq;
+   session.view=m.view;
+   if(changed){if(old&&old.round!==m.view.round)session.draft='';session.status=m.view.notice;onlineRefresh()}
+   else onlinePaintPressure(m.view.pressure);
+   return
+  }
+  if(session.role==='guest'&&m.type==='notice'&&typeof m.message==='string'){onlineStatus(m.message.slice(0,250));$('onlineAnswer')?.select()}
+ }
+}
+async function onlineConnect(role){
+ if(online.busy)return;
+ const name=($('onlineName')?.value||'').trim().slice(0,30);
+ const raw=$('onlineRemote')?.value||'';
+ const draft=$('onlineCategories')?.value||packCategoryText(pack());
+ if(!name){onlineStatus('Enter your player name.');return}
+ if(!window.RTCPeerConnection){onlineStatus('This browser does not support WebRTC.');return}
+ let offer;
+ if(role==='guest'){try{offer=onlineDecode(raw,'offer')}catch(e){onlineStatus(e.message);return}}
+ onlineClose();const session=online;
+ session.role=role;session.name=name;session.draftCategories=draft;session.busy=true;session.status='Preparing private connection token…';onlineRefresh();
+ try{
+  // STUN aids address discovery; no paid relay or automatic signaling service is configured.
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});session.pc=pc;
+  pc.onconnectionstatechange=()=>{if(online!==session)return;if(['failed','disconnected','closed'].includes(pc.connectionState)){session.connected=false;clearInterval(session.timer);session.status='Connection lost or blocked. Try the same Wi-Fi, or use local play.';onlineRefresh()}};
+  if(role==='host'){onlineChannel(pc.createDataChannel('krillion-study-v12',{ordered:true}),session);await pc.setLocalDescription(await pc.createOffer())}
+  else {pc.ondatachannel=e=>{if(online===session)onlineChannel(e.channel,session)};await pc.setRemoteDescription(offer);await pc.setLocalDescription(await pc.createAnswer())}
+  const complete=await onlineGather(pc);if(online!==session)return;
+  if(!complete)throw Error('Connection discovery timed out. Reset and try again.');
+  session.token=JSON.stringify({type:pc.localDescription.type,sdp:pc.localDescription.sdp});
+  session.busy=false;session.status=session.connected?'Connected!':role==='host'?'Send your offer to your friend; paste their response below.':'Send your response back to the host.';onlineRefresh()
+ }catch(e){if(online!==session)return;onlineClose();onlineStatus('Could not prepare connection: '+e.message);onlineRefresh()}
+}
+async function onlineAccept(){
+ const session=online;if(!session.pc||session.role!=='host'||session.busy||session.connected)return;
+ try{const answer=onlineDecode($('onlineRemote').value,'answer');session.busy=true;onlineStatus('Connecting…');await session.pc.setRemoteDescription(answer);if(online!==session)return;session.busy=false;if(!session.connected)onlineStatus('Establishing direct connection…')}
+ catch(e){if(online===session){session.busy=false;onlineStatus(e.message)}}
+}
+async function onlineCopy(){
+ try{await navigator.clipboard.writeText(online.token);onlineStatus('Token copied. Share it privately with your friend.')}
+ catch{$('onlineToken')?.select();onlineStatus('Select and copy the token manually.')}
+}
+function onlineMakeGame(categories,names,now=Date.now(),random=Math.random){
+ const g={categories,round:0,turn:0,used:new Set(),players:names.map(name=>({name,hp:3,points:0,correct:0,charge:0})),seq:0,done:false,fuseMode:'shared',turnTime:15,roundReview:[],lastRound:null,notice:'The dive begins!',accepted:0,attempts:0};
+ categoryResetFuse(g,now,random);return g
+}
+function onlinePressure(g,now=Date.now()){const fraction=Math.max(0,g.deadline-now)/g.fuseDuration;return fraction>.65?0:fraction>.3?1:2}
+function onlineStep(g,actor,guess,seq,now=Date.now()){
+ if(g.done||seq!==g.seq||actor!==g.turn)return {changed:false,message:'Wait for your turn.'};
+ const cat=g.categories[g.round],p=g.players[g.turn];
+ if(now>=g.deadline){p.hp--;g.attempts++;g.notice=p.name+' lost a heart. POP!';categoryAdvance(g,true,now);g.seq++;return {changed:true}}
+ if(typeof guess!=='string'||!guess.trim()||guess.length>300)return {changed:false,message:'Enter an answer.'};
+ const hit=categoryFind(cat,guess,g.used,auto);
+ if(hit.status!=='correct')return {changed:false,message:hit.status==='repeat'?'Already used — try another!':'Not in the answer list — try again!'};
+ g.used.add(hit.i);g.accepted++;g.attempts++;
+ const reward=categoryReward(p,cat.answers[hit.i].tier);
+ g.notice=p.name+' found '+cat.answers[hit.i].label+'! +'+reward.points+' PTS'+(reward.healed?' · +♥':'');
+ categoryAdvance(g,g.used.size===cat.answers.length,now);g.seq++;return {changed:true}
+}
+function onlineSnapshot(g,now=Date.now()){
+ const cat=g.categories[g.round];
+ // Send only discovered answers, not the answer bank or exact deadline.
+ return {seq:g.seq,done:g.done,round:g.round,total:g.categories.length,turn:g.turn,players:g.players.map(p=>({...p})),prompt:g.done?'':cat.prompt,used:g.done?[]:[...g.used].map(i=>cat.answers[i].label),count:g.done?0:cat.answers.length,pressure:g.done?0:onlinePressure(g,now),notice:g.notice,winner:g.done?winners(g.players).map(p=>p.name).join(' & '):''}
+}
+function onlineValidView(v){
+ return !!v&&Number.isInteger(v.seq)&&v.seq>=0&&typeof v.done==='boolean'&&Number.isInteger(v.round)&&v.round>=0&&Number.isInteger(v.total)&&v.total>0&&v.total<=40&&[0,1].includes(v.turn)&&Array.isArray(v.players)&&v.players.length===2&&v.players.every(p=>p&&typeof p.name==='string'&&p.name.length<=30&&Number.isInteger(p.hp)&&p.hp>=0&&p.hp<=4&&Number.isFinite(p.points)&&Number.isFinite(p.charge))&&typeof v.prompt==='string'&&v.prompt.length<=2000&&Array.isArray(v.used)&&v.used.length<=40&&v.used.every(a=>typeof a==='string'&&a.length<=300)&&Number.isInteger(v.count)&&v.count>=0&&v.count<=40&&[0,1,2].includes(v.pressure)&&typeof v.notice==='string'&&v.notice.length<=1000&&typeof v.winner==='string'&&v.winner.length<=100
+}
+function onlineBroadcast(){
+ const g=online.game;if(!g)return;
+ online.view=onlineSnapshot(g);onlineSend({type:'state',view:online.view})
+}
+function onlineHostStart(){
+ if(!online.connected||online.role!=='host'||!online.peer||online.game)return;
+ const draft=$('onlineCategories')?.value||online.draftCategories||'';
+ const cats=categoryParse(draft.slice(0,30000)).filter(c=>c.prompt.length<=2000&&c.answers.length<=40&&c.answers.every(a=>a.label.length<=300&&a.keys.every(k=>k.length<=300))).slice(0,40);
+ if(!cats.length){onlineStatus('Add a category with at least two distinct answers.');return}
+ online.game=onlineMakeGame(shuffled(cats),[online.name,online.peer]);online.status='Match started';online.draft='';onlineBroadcast();onlineRefresh();
+ let last=-1;online.timer=setInterval(()=>{
+  const g=online.game;if(!g||g.done||!online.connected){clearInterval(online.timer);return}
+  if(Date.now()>=g.deadline){onlineHostAnswer(g.turn,'',g.seq);return}
+  const pressure=onlinePressure(g);
+  if(pressure!==last){last=pressure;onlineBroadcast();onlinePaintPressure(pressure)}
+ },100)
+}
+function onlineHostAnswer(actor,guess,seq){
+ const g=online.game;if(!g||!online.connected)return;
+ const prevRound=g.round,result=onlineStep(g,actor,guess,seq);
+ if(!result.changed){if(actor===0){onlineStatus(result.message);$('onlineAnswer')?.select()}else onlineSend({type:'notice',message:result.message});return}
+ if(actor===0||prevRound!==g.round)online.draft='';
+ online.status=g.notice;onlineBroadcast();if(g.done)clearInterval(online.timer);onlineRefresh()
+}
+function onlineGuess(){
+ const v=online.view;if(!online.connected||!v||v.done||v.turn!==(online.role==='host'?0:1))return;
+ const guess=($('onlineAnswer')?.value||'').trim();if(!guess)return;
+ if(online.role==='host')onlineHostAnswer(0,guess,v.seq);
+ else{if(onlineSend({type:'guess',answer:guess,seq:v.seq})){online.draft='';$('onlineAnswer').value='';onlineStatus('Answer sent…')}else onlineStatus('Connection not ready.')}
+}
+function onlinePaintPressure(level){
+ const stage=$('onlinePuffer');if(stage){stage.dataset.pressure=String(level);stage.style.setProperty('--inflate',String(1+level*.24))}
+}
+function onlineScreen(){
+ const o=online,v=o.view;
+ if(v){
+  const mine=o.role==='host'?0:1,active=v.turn===mine&&!v.done&&o.connected;
+  return '<section class="center"><div class="flex"><button class="link" onclick="go(\'party\')">× Leave</button><p class="eyebrow">ONLINE 1V1 · BETA</p></div><div class="players">'+v.players.map((p,i)=>'<div class="player '+(v.turn===i&&!v.done?'active':'')+'"><b>'+esc(p.name)+(i===mine?' (you)':'')+'</b><span>'+'♥'.repeat(p.hp)+'♡'.repeat(4-p.hp)+'</span><p>'+esc(p.points)+' pts</p></div>').join('')+'</div>'+ (v.done?'<h1>'+esc(v.winner)+' wins!</h1><button class="primary" onclick="go(\'party\')">BACK TO PARTY</button>':'<div class="pufferStage" id="onlinePuffer" data-pressure="'+v.pressure+'" style="--inflate:'+(1+v.pressure*.24)+'"><div class="pufferBody">'+fish(true)+'</div><span class="pufferCaption">HIDDEN FUSE</span></div><p class="eyebrow">'+esc(v.players[v.turn].name)+'’S TURN · '+(v.round+1)+'/'+v.total+'</p><h2>'+esc(v.prompt)+'</h2><p class="muted">'+v.used.length+' / '+v.count+' discovered</p><div class="usedAnswers">'+v.used.map(a=>'<span>'+esc(a)+' ✓</span>').join('')+'</div><form onsubmit="event.preventDefault();onlineGuess()"><input id="onlineAnswer" class="answer" maxlength="300" autocomplete="off" value="'+esc(o.draft)+'" oninput="online.draft=this.value" placeholder="'+(active?'Type your answer…':'Prepare your next answer…')+'"><button class="primary" '+(active?'':'disabled')+'> '+(active?'PASS THE PUFFER →':'WAITING FOR YOUR TURN')+'</button></form>')+'<p id="onlineStatus" class="muted" aria-live="polite">'+esc(o.status)+'</p></section>'
+ }
+ return '<section><button class="link" onclick="go(\'party\')">‹ Party</button><div class="center">'+fish(true)+'<p class="eyebrow">EXPERIMENTAL · 2 DEVICES</p><h1>ONLINE 1V1</h1><p>Play a study category pack with a friend using a direct connection.</p></div><p class="muted small">No room server or relay. Exchange the full connection tokens privately (they may contain network connection details). Both players must keep this page open. Some school networks or mobile networks may block direct connections.</p><label>Player name<input id="onlineName" maxlength="30" value="'+esc(o.name)+'" '+(o.role?'disabled':'')+'></label>'+(!o.role?'<label>Host categories · edit before connecting<textarea id="onlineCategories" rows="5">'+esc(packCategoryText(pack()))+'</textarea></label><button class="primary" onclick="onlineConnect(\'host\')">HOST A MATCH</button><label>Or paste a friend’s offer<textarea id="onlineRemote" rows="4" maxlength="40000"></textarea></label><button class="secondary" onclick="onlineConnect(\'guest\')">JOIN MATCH</button>':(o.token?'<label>Your '+(o.role==='host'?'offer':'response')+' token<textarea id="onlineToken" readonly rows="4">'+esc(o.token)+'</textarea></label><button class="secondary" onclick="onlineCopy()">COPY TOKEN</button>':'')+(o.role==='host'&&!o.connected&&!o.busy?'<label>Friend’s response token<textarea id="onlineRemote" rows="4" maxlength="40000"></textarea></label><button class="primary" onclick="onlineAccept()">CONNECT FRIEND</button>':'')+(o.role==='host'&&o.connected&&o.peer?'<label>Review categories<textarea id="onlineCategories" rows="5">'+esc(o.draftCategories)+'</textarea></label><button class="primary" onclick="onlineHostStart()">START MATCH →</button>':'')+'<button class="link" onclick="onlineClose();onlineRefresh()">Reset connection</button>')+'<p id="onlineStatus" aria-live="polite" class="muted">'+esc(o.status)+'</p></section>'
 }
 
 render();
