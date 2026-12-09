@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krillion Study v12 — unofficial</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Krillion Study v13 — unofficial</title><style>
 :root{color-scheme:dark;--bg:#092533;--ink:#e9f8f0;--sub:#9dc3c5;--mint:#a2e5d0;--line:#406773}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% 0%,#194857,#0c2d3d 45%,#061b2a 100%);display:flex;flex-direction:column}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #96ead7;outline-offset:3px}header{width:min(100%,900px);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:15px 24px;border-bottom:1px solid #37606a77}header button{background:none;color:var(--ink);border:none;font-size:23px}header strong{letter-spacing:.13em;font-size:24px;font-weight:950}header small{letter-spacing:.14em;color:var(--sub);font-size:10px}main{flex:1;width:min(100% - 34px,510px);margin:0 auto;padding:35px 0 48px}section{display:flex;flex-direction:column;gap:14px}.center{text-align:center;align-items:stretch}.eyebrow{font-weight:800;font-size:10px;letter-spacing:.21em;color:var(--sub);text-transform:uppercase}h1{font-size:clamp(34px,9vw,53px);line-height:1.05;letter-spacing:-.055em;margin:0;font-weight:950}h2{font-size:clamp(23px,5vw,33px);line-height:1.24;margin:7px 0 12px;letter-spacing:-.025em}p{margin:0;line-height:1.5}.muted{color:var(--sub);font-size:13px}.small{font-size:11px}.fish{width:164px;height:120px;color:var(--mint);margin:0 auto;filter:drop-shadow(0 0 20px #68d6bf66);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}.primary,.secondary{display:block;width:100%;padding:15px 12px;min-height:52px;border-radius:11px;font-weight:850;border:1px solid #b7f0e2;color:#123b3c;background:var(--mint);box-shadow:0 4px #438b83}.primary:active{transform:translateY(3px);box-shadow:0 1px #438b83}.secondary{background:#153c49;color:var(--ink);border-color:var(--line);box-shadow:none}.modes{display:flex;gap:10px;margin-top:10px}.modes button{flex:1;padding:13px 6px;background:#0d2d3d;border:1px solid var(--line);border-radius:13px;color:#b2dcd8;font-weight:bold}.modes span{display:block;font-size:27px;margin-bottom:7px}label{display:flex;flex-direction:column;text-align:left;gap:7px;font-size:12px;font-weight:bold;color:var(--sub)}input,select,textarea{width:100%;padding:12px;background:#09232f;color:var(--ink);border:1px solid var(--line);border-radius:9px}textarea{resize:vertical;line-height:1.4}.card{padding:15px;border:1px solid var(--line);background:#103140;border-radius:12px;text-align:left}.flex{display:flex;justify-content:space-between;align-items:center;gap:10px}.link{background:none;color:var(--mint);border:0;padding:5px 0;font-size:13px;font-weight:bold;align-self:flex-start}.drop{position:relative;min-height:120px;border:1px dashed #75b6b0;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#153d49;text-align:center;padding:13px}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.drop b{font-size:16px;color:var(--mint)}.drop span{font-size:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alert{border:1px solid #c18f87;padding:12px;border-radius:8px;background:#452c34;color:#ffd2c5;font-size:13px}.drawer{position:fixed;inset:0;background:#0009;z-index:3}.drawer aside{width:min(310px,86vw);height:100%;padding:22px;background:#0c2c39;border-right:1px solid var(--line)}.drawer button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:13px 8px;border-radius:8px;font-weight:bold}.drawer button:hover{background:#24515a}.drawer .close{width:auto;font-size:23px}.track{height:7px;background:#254954;overflow:hidden;border-radius:99px}.track div{height:100%;background:var(--mint);transition:width .3s}.depth{font-size:26px;color:var(--mint);font-weight:900}.answer{font-size:21px;min-height:57px;text-align:center}.feedback{padding:13px;border-radius:10px;text-align:left;border:1px solid}.good{background:#184137;color:#abf6cb;border-color:#6ab59a}.bad{background:#482c37;color:#ffcac1;border-color:#b78280}.feedback p{margin:6px 0}.score{font-size:76px;font-weight:950;color:var(--mint);letter-spacing:-.06em}.score small{font-size:28px;color:var(--sub)}.players{display:flex;flex-wrap:wrap;gap:7px}.player{flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;min-width:90px;font-size:12px}.player b{display:block}.player span{color:#ffa2a5}.active{background:#23535a;border-color:var(--mint)}.timer{font-size:28px;font-weight:900;color:var(--mint)}.urgent{color:#ff9e9e}footer{width:min(100%,900px);margin:auto;display:flex;justify-content:space-between;padding:15px 20px;border-top:1px solid #37606a77;color:#81a9ad;font-size:10px;letter-spacing:.1em}.hidden{display:none!important} @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* v3 game feel */
@@ -28,7 +28,10 @@ body[data-page="categoryPlay"] .player.active:after{content:"▼";color:#ffd37e;
 .roundReview details{margin:10px 0;border-top:1px solid #426e90;padding-top:8px}
 .roundReview summary{cursor:pointer;font-weight:bold;color:#a6dff4;margin-bottom:8px}
 .roundReview h2{font-size:20px}.recapAnswer{padding:5px 8px;font-size:14px}.recapAnswer.found{color:#9ae5b5}.recapAnswer.unfound{color:#f6ca8a}
-</style></head><body><header><button id="menu" aria-label="Menu">☰</button><button onclick="go('home')"><strong>KRILLION</strong> <small>/ STUDY</small></button><button onclick="go('library')" aria-label="Study packs">▤</button></header><main id="app"></main><footer><span>UNOFFICIAL STUDY EDITION · v12</span><span>learn something new.</span></footer><div id="drawer" class="drawer hidden"><aside><div class="flex"><h2>Menu</h2><button class="close" onclick="drawer(false)">×</button></div><p class="eyebrow">DIVE IN</p><button onclick="go('home')">◉　Daily dive</button><button onclick="go('unlimited')">∞　Unlimited</button><button onclick="go('party')">◌　Puffer Party</button><button onclick="go('categories')">◌　Category Party</button><button onclick="go('archive')">↻　Archive</button><button onclick="go('library')">▤　Study packs</button><button onclick="go('upload')">＋　Upload notes</button><button onclick="go('settings')">⚙　Settings</button></aside></div><script>
+
+/* v13 private lobby */
+.lobbySteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lobbySteps div{display:grid;gap:3px;text-align:center;border:2px solid #426e90;background:#102b47;color:#93b9d1;font-size:11px;font-weight:bold;padding:10px 4px;letter-spacing:.08em}.lobbySteps span{font-size:18px}.lobbySteps .current{border-color:#ff92b1;color:#ffb1c8}.lobbySteps .complete{color:#9be2ba;border-color:#629b91}.lobbySeats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lobbySeats>div{min-width:0;display:grid;gap:9px;padding:14px 10px;border:2px solid #426e90;background:#102b47;overflow-wrap:anywhere}.lobbySeats small{color:#9be2ba;font-size:10px;font-weight:bold;letter-spacing:.1em}.lobbyNotice{padding:12px;background:#193d58;border-left:3px solid #f2c27e;color:#d8ebf7;font-size:13px;overflow-wrap:anywhere}.lobbyOr{text-align:center;color:#98bacf;font-size:10px;font-weight:bold;letter-spacing:.15em}
+</style></head><body><header><button id="menu" aria-label="Menu">☰</button><button onclick="go('home')"><strong>KRILLION</strong> <small>/ STUDY</small></button><button onclick="go('library')" aria-label="Study packs">▤</button></header><main id="app"></main><footer><span>UNOFFICIAL STUDY EDITION · v13</span><span>learn something new.</span></footer><div id="drawer" class="drawer hidden"><aside><div class="flex"><h2>Menu</h2><button class="close" onclick="drawer(false)">×</button></div><p class="eyebrow">DIVE IN</p><button onclick="go('home')">◉　Daily dive</button><button onclick="go('unlimited')">∞　Unlimited</button><button onclick="go('party')">◌　Puffer Party</button><button onclick="go('categories')">◌　Category Party</button><button onclick="go('archive')">↻　Archive</button><button onclick="go('library')">▤　Study packs</button><button onclick="go('upload')">＋　Upload notes</button><button onclick="go('settings')">⚙　Settings</button></aside></div><script>
 'use strict';
 const demo={id:'demo',name:'Chemistry · Acids & Bases',questions:[['What is a base soluble in water called?','alkali','An alkali is a soluble base.'],['What ion do acids produce in water?','hydrogen ion','Acids produce H+ ions in water.',['H+','hydrogen ions']],['What is the pH of a neutral solution at room temperature?','7','Neutral water has pH 7.',['seven']],['What is the reaction of an acid with a base called?','neutralisation','Neutralisation forms salt and usually water.',['neutralization']],['Which gas is produced when an acid reacts with a carbonate?','carbon dioxide','Acids react with carbonates to form carbon dioxide.',['CO2']],['What colour is litmus in an acidic solution?','red','Blue litmus turns red in acid.'],['What ion do alkalis produce in water?','hydroxide ion','Alkalis release OH− ions.',['OH−','OH-','hydroxide ions']],['What is the chemical formula of ammonia?','NH3','Ammonia is NH3.']].map(([prompt,answer,source,aliases=[]])=>({prompt,answer,source,explanation:source,aliases}))};
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -299,6 +302,16 @@ function onlineSend(data){
  if(!online.dc||online.dc.readyState!=='open')return false;
  try{online.dc.send(JSON.stringify(data));return true}catch{return false}
 }
+// v13: private invite link using a URL fragment (never a query parameter).
+function onlineInviteBase(base){return String(base).split(/[?#]/)[0]}
+function onlineInviteURL(token,base){
+ const desc=onlineDecode(token,'offer');return onlineInviteBase(base)+'#join='+encodeURIComponent(JSON.stringify(desc))
+}
+function onlineReadInvite(raw,base){
+ const prefix=onlineInviteBase(base)+'#join=';
+ if(typeof raw!=='string'||raw.length>180000||!raw.startsWith(prefix))throw Error('Use a Krillion Study invitation link.');
+ return JSON.stringify(onlineDecode(decodeURIComponent(raw.slice(prefix.length)),'offer'));
+}
 function onlineDecode(raw,expected){
  if(typeof raw!=='string'||raw.length>40000)throw Error('Invalid connection token.');
  let val;try{val=JSON.parse(raw.trim())}catch{throw Error('Paste the complete connection token.')}
@@ -330,6 +343,7 @@ function onlineChannel(dc,session){
   if(m.type==='hello'&&typeof m.name==='string'&&!session.game&&!session.view){
    session.peer=m.name.trim().slice(0,30)||'Friend';session.status='Connected to '+session.peer;onlineRefresh();return
   }
+  if(session.role==='host'&&m.type==='ready'&&typeof m.ready==='boolean'&&!session.game&&session.peer){session.peerReady=m.ready;session.status=m.ready?session.peer+' is ready!':session.peer+' is not ready.';onlineRefresh();return}
   if(session.role==='host'&&m.type==='guess'&&typeof m.answer==='string'&&m.answer.length<=300){
    onlineHostAnswer(1,m.answer,m.seq);return
   }
@@ -338,7 +352,7 @@ function onlineChannel(dc,session){
    if(old&&m.view.seq<old.seq)return;
    const changed=!old||m.view.seq!==old.seq;
    session.view=m.view;
-   if(changed){if(old&&old.round!==m.view.round)session.draft='';session.status=m.view.notice;onlineRefresh()}
+   if(changed){if(old&&(old.round!==m.view.round||old.turn===1&&m.view.turn!==1))session.draft='';session.status=m.view.notice;onlineRefresh()}
    else onlinePaintPressure(m.view.pressure);
    return
   }
@@ -348,14 +362,14 @@ function onlineChannel(dc,session){
 async function onlineConnect(role){
  if(online.busy)return;
  const name=($('onlineName')?.value||'').trim().slice(0,30);
- const raw=$('onlineRemote')?.value||'';
+ const raw=$('onlineRemote')?.value||online.invitedOffer||'';
  const draft=$('onlineCategories')?.value||packCategoryText(pack());
  if(!name){onlineStatus('Enter your player name.');return}
  if(!window.RTCPeerConnection){onlineStatus('This browser does not support WebRTC.');return}
  let offer;
- if(role==='guest'){try{offer=onlineDecode(raw,'offer')}catch(e){onlineStatus(e.message);return}}
+ if(role==='guest'){try{offer=onlineDecode(/^https?:\/\//i.test(raw.trim())?onlineReadInvite(raw.trim(),location.href):raw,'offer')}catch(e){onlineStatus(e.message);return}}
  onlineClose();const session=online;
- session.role=role;session.name=name;session.draftCategories=draft;session.busy=true;session.status='Preparing private connection token…';onlineRefresh();
+ session.role=role;session.name=name;session.draftCategories=draft;session.ready=false;session.peerReady=false;session.busy=true;session.status='Preparing private connection token…';onlineRefresh();
  try{
   // STUN aids address discovery; no paid relay or automatic signaling service is configured.
   const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});session.pc=pc;
@@ -372,6 +386,14 @@ async function onlineAccept(){
  const session=online;if(!session.pc||session.role!=='host'||session.busy||session.connected)return;
  try{const answer=onlineDecode($('onlineRemote').value,'answer');session.busy=true;onlineStatus('Connecting…');await session.pc.setRemoteDescription(answer);if(online!==session)return;session.busy=false;if(!session.connected)onlineStatus('Establishing direct connection…')}
  catch(e){if(online===session){session.busy=false;onlineStatus(e.message)}}
+}
+function onlineToggleReady(){
+ const o=online;if(o.role!=='guest'||!o.connected||!o.peer||o.view)return;
+ const next=!o.ready;if(onlineSend({type:'ready',ready:next})){o.ready=next;o.status=next?'Ready! Waiting for the host.':'Not ready.';onlineRefresh()}
+}
+async function onlineCopyInvite(){
+ try{const url=onlineInviteURL(online.token,location.href);await navigator.clipboard.writeText(url);onlineStatus('Invite link copied. Send it privately.')}
+ catch{const el=$('onlineInviteLink');el?.select();onlineStatus('Copy the invitation link manually.')}
 }
 async function onlineCopy(){
  try{await navigator.clipboard.writeText(online.token);onlineStatus('Token copied. Share it privately with your friend.')}
@@ -407,7 +429,7 @@ function onlineBroadcast(){
  online.view=onlineSnapshot(g);onlineSend({type:'state',view:online.view})
 }
 function onlineHostStart(){
- if(!online.connected||online.role!=='host'||!online.peer||online.game)return;
+ if(!online.connected||online.role!=='host'||!online.peer||!online.peerReady||online.game)return;
  const draft=$('onlineCategories')?.value||online.draftCategories||'';
  const cats=categoryParse(draft.slice(0,30000)).filter(c=>c.prompt.length<=2000&&c.answers.length<=40&&c.answers.every(a=>a.label.length<=300&&a.keys.every(k=>k.length<=300))).slice(0,40);
  if(!cats.length){onlineStatus('Add a category with at least two distinct answers.');return}
@@ -430,7 +452,7 @@ function onlineGuess(){
  const v=online.view;if(!online.connected||!v||v.done||v.turn!==(online.role==='host'?0:1))return;
  const guess=($('onlineAnswer')?.value||'').trim();if(!guess)return;
  if(online.role==='host')onlineHostAnswer(0,guess,v.seq);
- else{if(onlineSend({type:'guess',answer:guess,seq:v.seq})){online.draft='';$('onlineAnswer').value='';onlineStatus('Answer sent…')}else onlineStatus('Connection not ready.')}
+ else{if(onlineSend({type:'guess',answer:guess,seq:v.seq})){onlineStatus('Answer sent…')}else onlineStatus('Connection not ready.')}
 }
 function onlinePaintPressure(level){
  const stage=$('onlinePuffer');if(stage){stage.dataset.pressure=String(level);stage.style.setProperty('--inflate',String(1+level*.24))}
@@ -441,8 +463,24 @@ function onlineScreen(){
   const mine=o.role==='host'?0:1,active=v.turn===mine&&!v.done&&o.connected;
   return '<section class="center"><div class="flex"><button class="link" onclick="go(\'party\')">× Leave</button><p class="eyebrow">ONLINE 1V1 · BETA</p></div><div class="players">'+v.players.map((p,i)=>'<div class="player '+(v.turn===i&&!v.done?'active':'')+'"><b>'+esc(p.name)+(i===mine?' (you)':'')+'</b><span>'+'♥'.repeat(p.hp)+'♡'.repeat(4-p.hp)+'</span><p>'+esc(p.points)+' pts</p></div>').join('')+'</div>'+ (v.done?'<h1>'+esc(v.winner)+' wins!</h1><button class="primary" onclick="go(\'party\')">BACK TO PARTY</button>':'<div class="pufferStage" id="onlinePuffer" data-pressure="'+v.pressure+'" style="--inflate:'+(1+v.pressure*.24)+'"><div class="pufferBody">'+fish(true)+'</div><span class="pufferCaption">HIDDEN FUSE</span></div><p class="eyebrow">'+esc(v.players[v.turn].name)+'’S TURN · '+(v.round+1)+'/'+v.total+'</p><h2>'+esc(v.prompt)+'</h2><p class="muted">'+v.used.length+' / '+v.count+' discovered</p><div class="usedAnswers">'+v.used.map(a=>'<span>'+esc(a)+' ✓</span>').join('')+'</div><form onsubmit="event.preventDefault();onlineGuess()"><input id="onlineAnswer" class="answer" maxlength="300" autocomplete="off" value="'+esc(o.draft)+'" oninput="online.draft=this.value" placeholder="'+(active?'Type your answer…':'Prepare your next answer…')+'"><button class="primary" '+(active?'':'disabled')+'> '+(active?'PASS THE PUFFER →':'WAITING FOR YOUR TURN')+'</button></form>')+'<p id="onlineStatus" class="muted" aria-live="polite">'+esc(o.status)+'</p></section>'
  }
- return '<section><button class="link" onclick="go(\'party\')">‹ Party</button><div class="center">'+fish(true)+'<p class="eyebrow">EXPERIMENTAL · 2 DEVICES</p><h1>ONLINE 1V1</h1><p>Play a study category pack with a friend using a direct connection.</p></div><p class="muted small">No room server or relay. Exchange the full connection tokens privately (they may contain network connection details). Both players must keep this page open. Some school networks or mobile networks may block direct connections.</p><label>Player name<input id="onlineName" maxlength="30" value="'+esc(o.name)+'" '+(o.role?'disabled':'')+'></label>'+(!o.role?'<label>Host categories · edit before connecting<textarea id="onlineCategories" rows="5">'+esc(packCategoryText(pack()))+'</textarea></label><button class="primary" onclick="onlineConnect(\'host\')">HOST A MATCH</button><label>Or paste a friend’s offer<textarea id="onlineRemote" rows="4" maxlength="40000"></textarea></label><button class="secondary" onclick="onlineConnect(\'guest\')">JOIN MATCH</button>':(o.token?'<label>Your '+(o.role==='host'?'offer':'response')+' token<textarea id="onlineToken" readonly rows="4">'+esc(o.token)+'</textarea></label><button class="secondary" onclick="onlineCopy()">COPY TOKEN</button>':'')+(o.role==='host'&&!o.connected&&!o.busy?'<label>Friend’s response token<textarea id="onlineRemote" rows="4" maxlength="40000"></textarea></label><button class="primary" onclick="onlineAccept()">CONNECT FRIEND</button>':'')+(o.role==='host'&&o.connected&&o.peer?'<label>Review categories<textarea id="onlineCategories" rows="5">'+esc(o.draftCategories)+'</textarea></label><button class="primary" onclick="onlineHostStart()">START MATCH →</button>':'')+'<button class="link" onclick="onlineClose();onlineRefresh()">Reset connection</button>')+'<p id="onlineStatus" aria-live="polite" class="muted">'+esc(o.status)+'</p></section>'
+ const connected=o.connected&&o.peer,host=o.role==='host';
+ const step=connected?3:o.token?2:1;
+ const lobby='<div class="lobbySteps">'+['SET UP','INVITE','READY'].map((label,i)=>'<div class="'+(step===i+1?'current':step>i+1?'complete':'')+'"><span>'+('0'+(i+1))+'</span>'+label+'</div>').join('')+'</div>';
+ const seats='<div class="lobbySeats"><div><span class="eyebrow">HOST</span><b>'+esc(host?o.name:o.peer||'Waiting…')+'</b><small>'+(connected?'CONNECTED':'WAITING')+'</small></div><div><span class="eyebrow">GUEST</span><b>'+esc(host?o.peer||'Empty seat':o.name)+'</b><small>'+((host?o.peerReady:o.ready)?'READY':connected?'NOT READY':'WAITING')+'</small></div></div>';
+ const invite=host&&o.token&&!connected?'<label>Private invite link<input id="onlineInviteLink" readonly value="'+esc(onlineInviteURL(o.token,location.href))+'"></label><button class="primary" onclick="onlineCopyInvite()">COPY INVITE LINK</button><p class="muted small">Friend opens this link and sends a response token back. Keep this tab open.</p>':'';
+ const setup=!o.role?'<label>Player name<input id="onlineName" maxlength="30" value="'+esc(o.name)+'" autocomplete="nickname"></label>'+(o.invitedOffer?'<p class="lobbyNotice">You have a private party invitation.</p><input id="onlineRemote" type="hidden" value="'+esc(o.invitedOffer)+'"><button class="primary" onclick="onlineConnect(\'guest\')">ACCEPT INVITE →</button><button class="link" onclick="online.invitedOffer=\'\';onlineRefresh()">Start without invitation</button>':'<label>Host categories<textarea id="onlineCategories" rows="5">'+esc(packCategoryText(pack()))+'</textarea></label><button class="primary" onclick="onlineConnect(\'host\')">HOST A ROOM →</button><div class="lobbyOr">OR JOIN A FRIEND</div><label>Invitation link / offer<textarea id="onlineRemote" rows="3" maxlength="180000"></textarea></label><button class="secondary" onclick="onlineConnect(\'guest\')">JOIN PRIVATE PARTY</button>'):'';
+ const token=o.token&&!connected?'<details '+(!host?'open':'')+'><summary>'+(host?'Manual offer token':'Your response token')+'</summary><label><textarea id="onlineToken" readonly rows="4">'+esc(o.token)+'</textarea></label><button class="secondary" onclick="onlineCopy()">COPY '+(host?'OFFER':'RESPONSE')+'</button></details>':'';
+ const accept=host&&o.token&&!connected&&!o.busy?'<label>Friend’s response token<textarea id="onlineRemote" rows="3" maxlength="40000"></textarea></label><button class="secondary" onclick="onlineAccept()">CONNECT FRIEND</button>':'';
+ const ready=connected?(host?'<label>Review categories<textarea id="onlineCategories" rows="5" oninput="online.draftCategories=this.value">'+esc(o.draftCategories)+'</textarea></label><button class="primary" onclick="onlineHostStart()" '+(o.peerReady?'':'disabled')+'>'+(o.peerReady?'START MATCH →':'WAITING FOR FRIEND TO READY UP')+'</button>':'<button class="primary" onclick="onlineToggleReady()">'+(o.ready?'✓ READY · CANCEL':'READY UP →')+'</button>'):'';
+ return '<section><button class="link" onclick="go(\'party\')">‹ Party</button><div class="center">'+fish(true)+'<p class="eyebrow">PRIVATE ROOM · EXPERIMENTAL</p><h1>PUFFER PARTY</h1><p>Study together. Last one floating wins.</p></div>'+lobby+(o.role?seats:'')+setup+invite+token+accept+ready+(o.role?'<button class="link" onclick="onlineClose();onlineRefresh()">Reset connection</button>':'')+'<p id="onlineStatus" class="lobbyNotice" aria-live="polite">'+esc(o.status)+'</p><details class="muted small"><summary>Connection help & privacy</summary><p>Direct WebRTC only. No public rooms, short codes or relay server. Invitation links and response tokens may contain network details; share privately. Keep both tabs open. Some networks block direct connections.</p></details></section>'
 }
 
+function onlineBootInvite(){
+ if(!location.hash.startsWith('#join='))return;
+ try{const offer=onlineReadInvite(location.href,location.href);online.invitedOffer=offer;online.status='Invitation received. Enter your name to join.';page='online'}
+ catch{online.status='This invitation is invalid.';page='online'}
+ try{window.history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+onlineBootInvite();
 render();
 </script></body></html>
