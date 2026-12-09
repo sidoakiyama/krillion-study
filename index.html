@@ -191,9 +191,17 @@ function depthZone(points){return points<200?'SUNLIGHT ZONE':points<1000?'TWILIG
 function diveShare(game,date){return ['Krillion Study · '+date,game.mode.toUpperCase()+' · '+game.score+'/'+(game.i+1),game.results.map(r=>r?'🟩':'🟥').join(''),game.points+' pts · '+game.points+' m','Unofficial study edition'].join('\n')}
 async function shareDive(){const text=diveShare(g,g.date);try{await navigator.clipboard.writeText(text);$('shareStatus').textContent='Copied!'}catch{window.prompt('Copy your result:',text)}}
 const questionKey=(id,q)=>q.kind==='calculation'&&calculationType(q.source)?JSON.stringify([id,'calculation',calculationType(q.source),q.source]):JSON.stringify([id,q.prompt,q.answer]);
-const recordFor=(id,q)=>mastery[questionKey(id,q)];
+const recordFor=(id,q)=>{
+ const key=questionKey(id,q);if(mastery[key])return mastery[key];
+ if(q.kind==='calculation'&&calculationType(q.source)){
+  // v26 used the fixed prompt and answer as the key. Recover that record from the saved template.
+  const p=packs.find(x=>x.id===id),original=p?.questions.find(x=>x.kind==='calculation'&&x.source===q.source);
+  if(original)return mastery[JSON.stringify([id,original.prompt,original.answer])];
+ }
+ return undefined
+};
 function dueQuestions(p,now=Date.now()){return playableQuestions(p).filter(q=>{const r=recordFor(p.id,q);return !r||r.due<=now}).sort((a,b)=>(recordFor(p.id,a)?.due||0)-(recordFor(p.id,b)?.due||0))}
-function updateMastery(id,q,correct,now=Date.now()){const k=questionKey(id,q),r=mastery[k]||{attempts:0,correct:0,streak:0};r.attempts++;r.correct+=Number(correct);r.streak=correct?r.streak+1:0;r.due=now+(correct?[1,3,7,14,30][Math.min(r.streak-1,4)]*day:10*60000);mastery[k]=r;return r}
+function updateMastery(id,q,correct,now=Date.now()){const k=questionKey(id,q),r=mastery[k]||{...(recordFor(id,q)||{attempts:0,correct:0,streak:0})};r.attempts++;r.correct+=Number(correct);r.streak=correct?r.streak+1:0;r.due=now+(correct?[1,3,7,14,30][Math.min(r.streak-1,4)]*day:10*60000);mastery[k]=r;return r}
 function progress(p){const valid=playableQuestions(p);return {weak:weakQuestions(p).filter(q=>{const r=recordFor(p.id,q);return r&&r.attempts>r.correct&&r.streak<3}).length,total:valid.length,excluded:p.questions.length-valid.length,mastered:valid.filter(q=>(recordFor(p.id,q)?.streak||0)>=3).length,due:dueQuestions(p).length}}
 function startDue(){const q=dueQuestions(pack());if(!q.length){alert('No questions due. Try Unlimited for extra practice.');return}start('review',q)}
 const shuffled=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
