@@ -24,3 +24,8 @@ Prioritize accurate source-grounded questions, useful explanations, clear master
 - Allocate detail and contrast according to importance: foreground subjects and meaningful state changes receive the strongest treatment; scenery and secondary information remain quiet. Inspect assets at actual game scale, with consistent lighting, grounding, proportions, and silhouette.
 - Make the visual theme express real game state and progress, but keep time-critical information and input immediately readable. Treat predictable motion, meaningful feedback, and ease of input as separate quality checks. Keep input available during animation and respect reduced-motion/audio preferences.
 - Compare before/after captures at identical viewport, game state, and motion settings. Evaluate art quality separately from layout and interaction quality; do not equate asset complexity or additional decoration with a more polished product.
+
+## Gameplay composition and responsive height
+- Design the primary game stage, essential HUD, controls, and secondary information as a single composition rather than defaulting to a website/dashboard. Use world-integrated information only when it remains legible; keep time-critical state explicit.
+- For major layout changes, compare genuinely different compositions with the same assets, game state, viewport and timing. Measure input visibility, scrolling, and actual task flow separately from aesthetic preference.
+- Test short as well as narrow viewports; prioritize primary input when screen height or the software keyboard limits space. Preserve settings, exit controls, keyboard order and accessibility. Avoid unnecessary in-match navigation and footer content. Do not equate a larger scene or full-screen presentation with higher quality.
