@@ -19,3 +19,8 @@
 
 ## Project priorities
 Prioritize accurate source-grounded questions, useful explanations, clear mastery progress, and a low-friction study loop. Verify generated questions against source material, and report coverage gaps. Do not guarantee scores.
+
+## Visual craft and interaction review
+- Allocate detail and contrast according to importance: foreground subjects and meaningful state changes receive the strongest treatment; scenery and secondary information remain quiet. Inspect assets at actual game scale, with consistent lighting, grounding, proportions, and silhouette.
+- Make the visual theme express real game state and progress, but keep time-critical information and input immediately readable. Treat predictable motion, meaningful feedback, and ease of input as separate quality checks. Keep input available during animation and respect reduced-motion/audio preferences.
+- Compare before/after captures at identical viewport, game state, and motion settings. Evaluate art quality separately from layout and interaction quality; do not equate asset complexity or additional decoration with a more polished product.
