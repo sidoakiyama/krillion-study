@@ -34,3 +34,8 @@ Prioritize accurate source-grounded questions, useful explanations, clear master
 - Make the product identity, immediate goal and primary action visible without unnecessary scrolling or forced splash delays. Keep direct access for returning users.
 - Teach controls in context through meaningful actions. Offer optional practice when useful, separate from competitive ratings and records; preserve skip and replay paths. Respect audio and motion preferences.
 - Test initial load, direct start, practice where applicable, first feedback and replay on wide, narrow and short viewports. Measure primary action visibility, required steps and task completion separately from visual preference. Automated checks do not establish human comprehension, enjoyment or retention.
+
+## Core-loop-first prototyping
+- For new concepts, first build a small playable vertical slice: meaningful action, visible state change, clear feedback, completion and replay. Add surrounding features after validating the core; preserve required functionality in established products.
+- Tie visual identity to real state changes rather than decoration alone. Test puzzle solvability or equivalent domain-specific invariants separately from difficulty, optimality and enjoyment; introduce new rules through small practice tasks where appropriate.
+- Verify actual user flows at representative viewport sizes and test persistence on a real origin when relevant. Report blocked checks explicitly; a successful prototype without a controlled comparison does not establish superiority over another model or product.
