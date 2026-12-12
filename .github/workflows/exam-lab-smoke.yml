@@ -1,0 +1,31 @@
+name: Exam Lab browser smoke
+on:
+  push:
+    paths:
+      - 'exam-lab/**'
+      - '.github/workflows/exam-lab-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Serve and test
+        run: |
+          python3 -m http.server 8000 > /tmp/exam-server.log 2>&1 &
+          for i in {1..15}; do curl -fsS http://127.0.0.1:8000/exam-lab/ -o /dev/null && break; sleep 1; done
+          node exam-lab/tests/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exam-lab-screenshots
+          path: exam-lab/test-output/
+          if-no-files-found: ignore
