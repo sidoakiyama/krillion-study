@@ -141,6 +141,52 @@ const root = process.env.EXAM_URL || 'http://127.0.0.1:8000/exam-lab/';
  assert.ok(await page.locator('#workthree').evaluate(e=>e.readOnly));
  assert.match(await page.locator('#workfeedback').innerText(),/Connect the quotation to mood/);
  await page.screenshot({path:'exam-lab/test-output/essay-'+viewport.width+'.png',fullPage:true});
+ await page.locator('#finish').click();
+ if(viewport.width===1440){
+ const path=require('node:path');
+ const pdfDir=path.dirname(require.resolve('pdfjs-dist/build/pdf.mjs'));
+ await ctx.route('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/**',route=>{
+  const name=new URL(route.request().url()).pathname.split('/').pop();
+  if(!['pdf.min.mjs','pdf.worker.min.mjs'].includes(name))return route.abort();
+  return route.fulfill({path:path.join(pdfDir,name),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});
+ });
+ function vectorPDF(){
+ const stream='0 0 0 RG\n2 w\n40 40 m\n160 40 l\n40 130 l\nh\nS\n';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 180] /Resources << >> /Contents 4 0 R >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream'];
+ let pdf='%PDF-1.4\n',offsets=[0];
+ objects.forEach((o,i)=>{offsets.push(Buffer.byteLength(pdf));pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const start=Buffer.byteLength(pdf);
+ pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+ return Buffer.from(pdf);
+ }
+ await page.locator('#reset').click();
+ await page.locator('#name').fill('Visual PDF');
+ await page.locator('#files').setInputFiles({name:'Triangle.pdf',mimeType:'application/pdf',buffer:vectorPDF()});
+ await page.waitForFunction(()=>document.querySelector('#filelist').textContent.includes('Triangle.pdf'),{},{timeout:30000});
+ await page.locator('#build').click();
+ await page.locator('#tabtools').click();
+ await page.getByRole('button',{name:'PDF原本・ページ問題',exact:true}).click();
+ await page.locator('#pdfcanvas canvas').waitFor({state:'visible',timeout:30000});
+ assert.ok(await page.locator('#pdfcanvas canvas').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=0;i<d.length;i+=4)if(d[i]<60&&d[i+1]<60&&d[i+2]<60&&d[i+3]>0)return true;return false}),'real PDF vector rendered');
+ await page.locator('#pdfmanual summary').click();
+ await page.locator('#pdfquestion').fill('How many sides does the displayed triangle have?');
+ await page.locator('#pdfanswer').fill('3');
+ await page.locator('#pdfformat').selectOption('recall');
+ await page.locator('#pdfadd').click();
+ assert.match(await page.locator('#pdfaddstatus').innerText(),/追加しました/);
+ await page.screenshot({path:'exam-lab/test-output/pdf-original-'+viewport.width+'.png'});
+ await page.locator('#pdfclose').click();
+ await page.reload();
+ await page.locator('#nextgo').click();
+ await page.locator('#studyPdf').click();
+ await page.locator('#pdfcanvas canvas').waitFor({state:'visible',timeout:30000});
+ assert.equal(await page.locator('#pdfmanual').isVisible(),false);
+ await page.locator('#pdfclose').click();
+ await page.locator('#answer').fill('3');
+ await page.locator('#reveal').click();
+ assert.match(await page.locator('#answerVerdict').innerText(),/PDF原本/);
+ await page.locator('#finish').click();
+ }
  assert.deepEqual(errors,[]);
  await ctx.close();
  console.log('PASS',viewport.width,viewport.height);
