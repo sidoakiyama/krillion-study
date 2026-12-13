@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 pdfjs-dist@4.10.38
       - run: npx playwright install --with-deps chromium
       - name: Serve and test
         run: |
