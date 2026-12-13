@@ -44,6 +44,18 @@ const root = process.env.EXAM_URL || 'http://127.0.0.1:8000/exam-lab/';
  assert.ok(await page.locator('#dash'+tab).isVisible(),tab);
  }
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'horizontal overflow');
+ await page.locator('#tabscope').click();
+ await page.locator('#coverageopen').click();
+ assert.equal(await page.locator('#coverageall').innerText(),'1');
+ assert.equal(await page.locator('#coveragemapped').innerText(),'1');
+ await page.locator('#coveragefilter').selectOption('all');
+ await page.locator('#coveragelist summary').first().click();
+ await page.getByRole('button',{name:'原文を確認した',exact:true}).click();
+ assert.equal(await page.locator('#coverageread').innerText(),'1');
+ await page.reload();
+ await page.locator('#tabscope').click();
+ await page.locator('#coverageopen').click();
+ assert.equal(await page.locator('#coverageread').innerText(),'1');
  await page.locator('#tabtools').click();
  const backup=await page.evaluate(()=>localStorage.getItem('exam-lab-library-v27'));
  await page.locator('#importlibrary').click();
