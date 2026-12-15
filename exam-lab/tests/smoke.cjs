@@ -2,6 +2,23 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const root = process.env.EXAM_URL || 'http://127.0.0.1:8000/exam-lab/';
+const gradeSource=fs.readFileSync('exam-lab/index.html','utf8');
+const gradeSlice=(a,b)=>{const i=gradeSource.indexOf(a),j=gradeSource.indexOf(b,i+1);assert.ok(i>=0&&j>i);return gradeSource.slice(i,j)};
+const grading=new Function(gradeSlice('function cleanJSON(','function normalizeEvidence(')+gradeSlice('function validateDraft(','function bossSetupUI(')+gradeSlice('function evalCases(','function evaluationSummary(')+';return {validateDetailedDraft,reconcileDraft,evalCases}')();
+const criterion=(reference,status='met',learnerQuote='3 mol')=>({criterion:reference,reference,status,learnerQuote,reason:'fixture'});
+const grade=(verdict,criteria)=>grading.validateDetailedDraft({verdict,criteria,feedback:'fixture',missing:''},{teacherScheme:{text:'Correct result is 3 mol. Unit mol is required.'},learnerAnswer:'3 mol'});
+const c1='Correct result is 3 mol.',c2='Unit mol is required.';
+const correct=grade('correct',[criterion(c1),criterion(c2)]);
+assert.equal(correct.verdict,'correct');
+assert.equal(grading.reconcileDraft(correct,grade('correct',[criterion(c2),criterion(c1)])).verdict,'correct');
+assert.equal(grading.reconcileDraft(correct,grade('correct',[criterion(c1)])).verdict,'uncertain');
+assert.equal(grade('incorrect',[criterion(c1,'uncertain','')]).verdict,'uncertain');
+assert.equal(grade('correct',[criterion(c1),criterion(c1)]).verdict,'uncertain');
+assert.equal(grade('correct',[criterion(c1,'met','invented answer')]).verdict,'uncertain');
+assert.equal(grading.reconcileDraft(grade('partial',[criterion(c1),criterion(c2,'missing','')]),grade('partial',[criterion(c1,'missing',''),criterion(c2)])).verdict,'uncertain');
+assert.equal(grading.evalCases().length,36);
+console.log('PASS deterministic grading guards');
+
 (async () => {
  const browser=await chromium.launch({headless:true});
  const failures=[];
