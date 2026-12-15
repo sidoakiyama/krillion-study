@@ -18,6 +18,14 @@ assert.equal(grade('correct',[criterion(c1,'met','invented answer')]).verdict,'u
 assert.equal(grading.reconcileDraft(grade('partial',[criterion(c1),criterion(c2,'missing','')]),grade('partial',[criterion(c1,'missing',''),criterion(c2)])).verdict,'uncertain');
 assert.equal(grading.evalCases().length,36);
 console.log('PASS deterministic grading guards');
+const allocationGuards=new Function("function questionKey(x){return x.toLowerCase().replace(/\\s/g,'')};const formats={recall:'基礎',explain:'説明',calculation:'計算',application:'応用',essay:'論述'};"+gradeSlice('const parallelFormats=','function parallelCandidate(')+';return {validatedMarkAllocation,blueprintSummary}')();
+assert.equal(allocationGuards.validatedMarkAllocation([{criterion:'method',marks:1},{criterion:'result',marks:2}],3).length,2);
+assert.throws(()=>allocationGuards.validatedMarkAllocation([{criterion:'method',marks:1}],3));
+assert.throws(()=>allocationGuards.validatedMarkAllocation([{criterion:'same',marks:1},{criterion:'same',marks:2}],3));
+assert.throws(()=>allocationGuards.validatedMarkAllocation([{criterion:'method',marks:0},{criterion:'result',marks:3}],3));
+assert.throws(()=>allocationGuards.validatedMarkAllocation([{criterion:'method',marks:1.5},{criterion:'result',marks:1.5}],3));
+assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{format:'calculation',marks:5}]),'計算：2問 / 8点');
+
 
 (async () => {
  const browser=await chromium.launch({headless:true});
@@ -338,6 +346,17 @@ console.log('PASS deterministic grading guards');
  assert.equal(await page.locator('#paperquestions input[type=number]').count(),2);
  assert.equal(await page.locator('#paperquestions input[type=number]').first().inputValue(),'3');
  assert.equal(await page.locator('#paperquestions input[type=number]').nth(1).inputValue(),'2');
+ await page.locator('#papervariant').selectOption('parallel');
+ assert.equal(await page.locator('#paperquestions select').count(),2);
+ assert.match(await page.locator('#paperblueprint').innerText(),/計算.*3点/);
+ await page.locator('#paperquestions select').first().selectOption('application');
+ assert.match(await page.locator('#paperblueprint').innerText(),/応用.*3点/);
+ await page.locator('#paperconfirm').check();
+ assert.ok(await page.locator('#bossstart').isDisabled(),'parallel generation requires loaded model');
+ assert.ok(await page.locator('#bossaiopen').isVisible());
+ await page.locator('#papervariant').selectOption('original');
+ assert.equal(await page.locator('#paperquestions select').count(),0);
+ assert.equal(await page.locator('#paperconfirm').isChecked(),false);
  await page.locator('#paperminutes').fill('15');
  assert.ok(await page.locator('#bossstart').isDisabled());
  await page.locator('#paperconfirm').check();
