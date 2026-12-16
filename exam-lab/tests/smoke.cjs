@@ -38,6 +38,11 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  page.on('pageerror',e=>errors.push(e.message));
  page.on('dialog',d=>d.accept());
  await page.goto(root);
+ fs.mkdirSync('exam-lab/test-output',{recursive:true});
+ assert.ok(await page.locator('#files').isVisible());
+ assert.equal(await page.locator('#setupsubject').isVisible(),false);
+ assert.equal(await page.locator('#setup .setup-grid > div').first().getAttribute('class'),'materials-first');
+ await page.screenshot({path:'exam-lab/test-output/setup-'+viewport.width+'.png',fullPage:true});
  await page.locator('#name').fill('Math');
  await page.locator('#paste').fill('Q: Calculate the value of x when 2x = 6.\nA: 3\nQ: Calculate the value of y when y + 5 = 12.\nA: 7');
  await page.locator('#build').click();
@@ -45,6 +50,12 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  fs.mkdirSync('exam-lab/test-output',{recursive:true});
  await page.screenshot({path:'exam-lab/test-output/home-'+viewport.width+'.png',fullPage:true});
  assert.ok(await page.locator('#firstcheck').isVisible());
+ assert.equal(await page.locator('#reviewoptions').evaluate(e=>e.open),false);
+ assert.equal(await page.locator('#quicklesson').isVisible(),false);
+ assert.ok(await page.locator('#quickboss').isVisible());
+ assert.ok(await page.locator('#quickreadiness').isVisible());
+ assert.ok(await page.locator('.dash-tabs').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'all navigation tabs fit');
+ if(viewport.width<=650){assert.ok(await page.locator('#mobileexam').isVisible());assert.equal(await page.locator('#mobileexam option:checked').innerText(),'Math')}
  assert.equal(await page.locator('#levelrows .level-row').count(),4);
  assert.ok(await page.locator('#levelstart').isEnabled());
  assert.match(await page.locator('#levelrecommend').innerText(),/おすすめ/);
@@ -207,6 +218,7 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#name').fill('Hint practice');
  await page.locator('#paste').fill('Q: Calculate the value of x when 2x = 6.\nA: 3');
  await page.locator('#build').click();
+ await page.locator('#reviewoptions > summary').click();
  await page.locator('#levelstart').click();
  await page.locator('#hintpanel > summary').click();
  await page.locator('#hintnext').click();
@@ -404,7 +416,7 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#bossback').click();
  await page.reload();
  assert.equal(await page.locator('#paperhistoryhome .paper-history-row').count(),2);
- await page.locator('#readinesspanel > summary').click();
+ await page.locator('#quickreadiness').click();
  assert.equal(await page.locator('#readinessrows .readiness-row').count(),5);
  assert.match(await page.locator('#readinessrows').innerText(),/時間を空けた定着確認/);
  assert.match(await page.locator('#readinessrows').innerText(),/新規AI模擬試験の自己採点/);
