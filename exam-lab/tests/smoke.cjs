@@ -404,6 +404,12 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#bossback').click();
  await page.reload();
  assert.equal(await page.locator('#paperhistoryhome .paper-history-row').count(),2);
+ await page.locator('#readinesspanel > summary').click();
+ assert.equal(await page.locator('#readinessrows .readiness-row').count(),5);
+ assert.match(await page.locator('#readinessrows').innerText(),/時間を空けた定着確認/);
+ assert.match(await page.locator('#readinessrows').innerText(),/新規AI模擬試験の自己採点/);
+ assert.match(await page.locator('#readinessrows').innerText(),/未測定/);
+ await page.screenshot({path:'exam-lab/test-output/readiness-'+viewport.width+'.png',fullPage:true});
  assert.match(await page.locator('#paperhistoryhome').innerText(),/前回比 \+3点/);
  await page.screenshot({path:'exam-lab/test-output/paper-history-'+viewport.width+'.png',fullPage:true});
  assert.deepEqual(errors,[]);
