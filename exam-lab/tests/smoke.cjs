@@ -197,6 +197,7 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#files').setInputFiles({name:'Essay Notes.txt',mimeType:'text/plain',buffer:Buffer.from('Q: Discuss the mood of the passage.\nA: The silence suggests loneliness.')});
  await page.waitForFunction(()=>document.querySelector('#filelist').textContent.includes('Essay Notes.txt'));
  await page.locator('#build').click();
+ await page.locator('#reviewoptions').evaluate(e=>e.open=true);
  await page.locator('#subjectpracticeoptions').getByRole('button',{name:/Essay演習/}).click();
  assert.ok(await page.locator('#writingcount').isVisible());
  await page.locator('#answer').fill('The silence suggests loneliness.');
@@ -218,7 +219,7 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#name').fill('Hint practice');
  await page.locator('#paste').fill('Q: Calculate the value of x when 2x = 6.\nA: 3');
  await page.locator('#build').click();
- await page.locator('#reviewoptions > summary').click();
+ await page.locator('#reviewoptions').evaluate(e=>e.open=true);
  await page.locator('#levelstart').click();
  await page.locator('#hintpanel > summary').click();
  await page.locator('#hintnext').click();
@@ -422,6 +423,8 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  assert.match(await page.locator('#readinessrows').innerText(),/新規AI模擬試験の自己採点/);
  assert.match(await page.locator('#readinessrows').innerText(),/未測定/);
  await page.screenshot({path:'exam-lab/test-output/readiness-'+viewport.width+'.png',fullPage:true});
+ assert.match(await page.locator('#paperhistoryhome').innerText(),/前回比 \+3点/);
+ await page.screenshot({path:'exam-lab/test-output/paper-history-'+viewport.width+'.png',fullPage:true});
  await page.locator('#reset').click();
  await page.locator('#name').fill('Guided fixture');
  await page.locator('#paste').fill('Q: Calculate the value of x when 2x = 6.\nA: 3\nQ: Calculate the value of y when y + 5 = 12.\nA: 7');
@@ -438,6 +441,21 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#guidedsubmit').click();
  assert.match(await page.locator('#guidedbody .guided-reference').first().innerText(),/3/);
  await page.locator('#guidedagain').click();
+ assert.ok(await page.locator('#remedialcause').isVisible());
+ await page.locator('#remedialcause').selectOption('method');
+ assert.match(await page.locator('.remedial-step').first().innerText(),/条件/);
+ await page.locator('#remedialquestion').fill('Why divide by 2?');
+ await page.locator('#remedialrestatement').fill('Apply the same operation to both sides.');
+ assert.ok(await page.locator('#remedialgenerate').isDisabled());
+ await page.reload();
+ await page.locator('#quickguided').click();
+ assert.equal(await page.locator('#remedialcause').inputValue(),'method');
+ assert.equal(await page.locator('#remedialquestion').inputValue(),'Why divide by 2?');
+ assert.equal(await page.locator('#remedialrestatement').inputValue(),'Apply the same operation to both sides.');
+ await page.locator('#remedialcause').selectOption('concept');
+ assert.equal(await page.locator('#remedialrestatement').inputValue(),'');
+ await page.locator('#remedialrestatement').fill('Both sides remain equal.');
+ await page.screenshot({path:'exam-lab/test-output/remedial-'+viewport.width+'.png',fullPage:true});
  assert.ok(await page.locator('#guidednovel').isDisabled());
  await page.locator('#guidednext').click();
  assert.match(await page.locator('#guidedbody .guided-question').innerText(),/value of y/);
@@ -447,12 +465,12 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.locator('#guidedgood').click();
  await page.locator('#guidedbody').getByRole('button',{name:'ここで終了',exact:true}).click();
  assert.match(await page.locator('#guidedbody').innerText(),/1 \/ 2問/);
+ assert.match(await page.locator('#guidedbody').innerText(),/補習後に自分の言葉で説明した問題：1問/);
  await page.screenshot({path:'exam-lab/test-output/guided-'+viewport.width+'.png',fullPage:true});
  await page.reload();
  await page.locator('#quickguided').click();
  assert.match(await page.locator('#guidedbody').innerText(),/学習セッション完了/);
- assert.match(await page.locator('#paperhistoryhome').innerText(),/前回比 \+3点/);
- await page.screenshot({path:'exam-lab/test-output/paper-history-'+viewport.width+'.png',fullPage:true});
+
  assert.deepEqual(errors,[]);
  await ctx.close();
  console.log('PASS',viewport.width,viewport.height);
