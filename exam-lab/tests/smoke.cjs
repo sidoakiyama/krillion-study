@@ -470,6 +470,23 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  await page.reload();
  await page.locator('#quickguided').click();
  assert.match(await page.locator('#guidedbody').innerText(),/学習セッション完了/);
+ await page.locator('#tablesson').click();
+ await page.locator('#intensiveminutes').selectOption('10');
+ await page.locator('#intensivestart').click();
+ assert.equal(await page.locator('#intensivelist .intensive-unit').count(),1);
+ assert.match(await page.locator('#intensiveinfo').innerText(),/1単位.*約5分/);
+ await page.locator('#intensivelist').getByRole('button',{name:'原文を読んだ',exact:true}).click();
+ assert.match(await page.locator('#intensiveinfo').innerText(),/原文確認 1件/);
+ await page.reload();
+ await page.locator('#tablesson').click();
+ assert.match(await page.locator('#intensiveinfo').innerText(),/原文確認 1件/);
+ await page.locator('#intensivelist').getByRole('button',{name:'原文から授業へ →',exact:true}).click();
+ assert.match(await page.locator('#lessonbody').innerText(),/この教材ブロックだけ/);
+ assert.match(await page.locator('#lessonbody .lesson-source').innerText(),/2x = 6/);
+ await page.screenshot({path:'exam-lab/test-output/intensive-'+viewport.width+'.png',fullPage:true});
+ await page.locator('#intensiveclear').click();
+ assert.equal(await page.locator('#intensivelist .intensive-unit').count(),0);
+
 
  assert.deepEqual(errors,[]);
  await ctx.close();
