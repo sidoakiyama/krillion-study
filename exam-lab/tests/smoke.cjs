@@ -519,6 +519,35 @@ assert.equal(allocationGuards.blueprintSummary([{format:'calculation',marks:3},{
  assert.equal(await page.locator('#intensivelist .intensive-unit').count(),0);
 
 
+ // Keep this last: simulate an unsupported browser without downloading model weights.
+ await page.locator('#reset').click();
+ await page.locator('#name').fill('No GPU');
+ await page.locator('#paste').fill('Q: Calculate the value of x when 2x = 6.\nA: 3');
+ await page.locator('#build').click();
+ await page.locator('#quickguided').click();
+ await page.locator('#guidedsetup > summary').click();
+ await page.locator('#guidedmodel').selectOption({index:2});
+ assert.equal(await page.locator('#localmodel').inputValue(),await page.locator('#guidedmodel').inputValue());
+ await page.evaluate(()=>Object.defineProperty(navigator,'gpu',{value:undefined,configurable:true}));
+ await page.locator('#guidedboot').click();
+ assert.match(await page.locator('#guidedmodelstate').innerText(),/WebGPU/);
+ assert.equal(await page.locator('#guidedauto').isVisible(),false);
+ await page.locator('#guidedstart').click();
+ await page.locator('#guidedpanel').screenshot({path:'exam-lab/test-output/guided-start-'+viewport.width+'.png'});
+ await page.locator('#guidedskip').click();
+ assert.match(await page.locator('#guidedbody').innerText(),/未回答/);
+ assert.ok(await page.locator('#remedialcause').isVisible());
+ assert.ok(await page.locator('#guidednext').isDisabled());
+ assert.ok(await page.locator('#guidedpanel').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
+ await page.reload();
+ await page.locator('#quickguided').click();
+ assert.ok(await page.locator('#remedialcause').isVisible());
+ const skipped=await page.evaluate(()=>{const l=JSON.parse(localStorage.getItem('exam-lab-library-v27'));return l.exams.find(e=>e.id===l.active)});
+ assert.equal(skipped.cards[0].misses,1);
+ assert.equal(skipped.guided.items[0].answer,'');
+ assert.equal(skipped.guided.items[0].rating,'again');
+ await page.locator('#guidedbody').getByRole('button',{name:'ここで終了',exact:true}).click();
+ assert.match(await page.locator('#guidedbody').innerText(),/0 \/ 1問/);
  assert.deepEqual(errors,[]);
  await ctx.close();
  console.log('PASS',viewport.width,viewport.height);
