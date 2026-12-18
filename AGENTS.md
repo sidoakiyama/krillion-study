@@ -28,3 +28,7 @@ The previous complete operating guide is preserved in [docs/design-guide-pre-stu
 ## Project priorities
 Prioritize accurate source-grounded questions, useful explanations, clear mastery progress, and a low-friction study loop. Verify generated questions against source material, and report coverage gaps. Do not guarantee scores.
 - Candidate only: UI Pack (https://kenney.nl/assets/ui-pack); only use controls compatible with study focus and existing style.
+
+## Studies 41–45 — applying a visual change
+For relevant UI changes, compare the same task at start, mid-flow and completion, including a final error. Preserve hit areas and readable text when reshaping artwork. Check cropping at short and narrow sizes. Where helpful, repeat a product-specific cue from the prompt at the action and result. Match each source note to its question and correction, including the final missed item.
+Distinguish guidance, implemented code and verified live behavior in reports. [Study notes](https://github.com/sidoakiyama/time-clash/blob/main/docs/design-study-45.md).
